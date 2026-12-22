@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  --ease-kitchen: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --bg-deep: #100f0d;
+  --bg: #151412;
+  --surface: #1b1916;
+  --surface-raised: #24211d;
+  --hairline: rgba(239, 233, 222, 0.09);
+  --text: #efe9de;
+  --text-secondary: #b0a89b;
+  --text-muted: #8f877b;
+  --accent: #c84b31;
+  --hinoki: #c29b70;
+  color: var(--text);
+  background-color: var(--bg);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Note: omit scroll-behavior: smooth so Lenis owns smooth scrolling cleanly. */
+html {
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+button,
+a {
+  transition:
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--hinoki);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: rgba(200, 75, 49, 0.32);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100svh;
+}
