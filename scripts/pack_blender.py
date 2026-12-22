@@ -1,4 +1,9 @@
-"""Converts Blender Cycles PNG renders into optimized WebP assets in public/blender/."""
+"""Converts Blender Cycles PNG renders into optimized WebP assets in public/blender/.
+
+Preserves public/blender/hero_empty.webp (Act I empty plate hero) and packs:
+- public/blender/plate_served.webp (Act III served plate finale)
+- public/blender/frames/frame_0001..0048.webp (Act II hiki-kiri salmon cut scroll sequence)
+"""
 
 from pathlib import Path
 from PIL import Image
@@ -13,12 +18,12 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     FRAMES_OUT.mkdir(parents=True, exist_ok=True)
 
-    hero_png = SRC_DIR / "hero.png"
-    if hero_png.exists():
-        im = Image.open(hero_png).convert("RGB")
-        hero_webp = OUT_DIR / "hero.webp"
-        im.save(hero_webp, "WEBP", quality=88, method=6)
-        print(f"HERO -> {hero_webp} ({hero_webp.stat().st_size // 1024}KB)")
+    served_png = SRC_DIR / "plate_served.png"
+    if served_png.exists():
+        im = Image.open(served_png).convert("RGB")
+        served_webp = OUT_DIR / "plate_served.webp"
+        im.save(served_webp, "WEBP", quality=88, method=6)
+        print(f"SERVED -> {served_webp} ({served_webp.stat().st_size // 1024}KB)")
 
     frames = sorted(FRAMES_SRC.glob("frame_*.png"))
     total_kb = 0

@@ -44,7 +44,7 @@ export function HeroScene({ profile }: HeroSceneProps) {
         className="absolute inset-0 -z-10 origin-center will-change-transform"
       >
         <img
-          src="/blender/hero.webp"
+          src={profile.heroImage}
           alt=""
           fetchPriority="high"
           decoding="async"

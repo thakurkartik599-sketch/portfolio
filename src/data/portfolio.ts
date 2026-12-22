@@ -28,7 +28,7 @@ export const chefProfile: ChefProfile = {
     { language: 'English', level: 'Professional working proficiency' },
     { language: 'Hindi', level: 'Native' },
   ],
-  heroImage: '/blender/hero.webp',
+  heroImage: '/blender/hero_empty.webp',
 }
 
 export const dishes: DishItem[] = [

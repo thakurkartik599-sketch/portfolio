@@ -142,13 +142,13 @@ def build_materials() -> dict[str, bpy.types.Material]:
     wave.inputs["Distortion"].default_value = 2.6
     wave.inputs["Detail"].default_value = 5.0
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.18
-    ramp.color_ramp.elements[0].color = (0.24, 0.16, 0.095, 1.0)
-    ramp.color_ramp.elements[1].position = 0.85
-    ramp.color_ramp.elements[1].color = (0.44, 0.31, 0.185, 1.0)
+    ramp.color_ramp.elements[0].position = 0.14
+    ramp.color_ramp.elements[0].color = (0.20, 0.13, 0.075, 1.0)
+    ramp.color_ramp.elements[1].position = 0.84
+    ramp.color_ramp.elements[1].color = (0.44, 0.30, 0.175, 1.0)
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.08
-    bump.inputs["Distance"].default_value = 0.004
+    bump.inputs["Strength"].default_value = 0.14
+    bump.inputs["Distance"].default_value = 0.005
     bsdf.inputs["Roughness"].default_value = 0.48
     bsdf.inputs["Coat Weight"].default_value = 0.06
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
@@ -179,18 +179,18 @@ def build_materials() -> dict[str, bpy.types.Material]:
     wave.inputs["Detail"].default_value = 2.0
     wave.inputs["Detail Scale"].default_value = 1.4
 
-    # Rich deep coral-orange flesh with delicate thin pearly-peach fat lines (no dense zebra stripes!)
+    # Rich authentic Atlantic salmon coral with delicate thin cream marbling (NOT thick candy stripes!)
     cr = nt.nodes.new("ShaderNodeValToRGB")
     e0 = cr.color_ramp.elements[0]
     e0.position = 0.0
-    e0.color = (0.58, 0.125, 0.042, 1.0)
+    e0.color = (0.56, 0.12, 0.038, 1.0)
     e1 = cr.color_ramp.elements[1]
-    e1.position = 0.84
-    e1.color = (0.80, 0.225, 0.082, 1.0)
-    e2 = cr.color_ramp.elements.new(0.925)
-    e2.color = (0.94, 0.72, 0.60, 1.0)
-    e3 = cr.color_ramp.elements.new(0.975)
-    e3.color = (0.96, 0.84, 0.76, 1.0)
+    e1.position = 0.885
+    e1.color = (0.76, 0.215, 0.076, 1.0)
+    e2 = cr.color_ramp.elements.new(0.955)
+    e2.color = (0.89, 0.56, 0.42, 1.0)
+    e3 = cr.color_ramp.elements.new(0.99)
+    e3.color = (0.93, 0.72, 0.60, 1.0)
 
     n_wet = nt.nodes.new("ShaderNodeTexNoise")
     n_wet.inputs["Scale"].default_value = 26.0

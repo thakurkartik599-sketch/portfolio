@@ -3,24 +3,24 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } f
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const FRAME_COUNT = 48
-const POSTER = '/blender/hero.webp'
+const POSTER = '/blender/frames/frame_0001.webp'
 const frameSrc = (index: number) => `/blender/frames/frame_${String(index + 1).padStart(4, '0')}.webp`
 
 const CHAPTERS = [
   {
     code: '01',
-    title: 'The edge & fabrication',
-    body: 'Round and flat fish breakdown across salmon, tuna, and yellowtail, focused on clean portion yield and trim control.',
+    title: 'The poised blade',
+    body: 'Single-bevel yanagiba aligned along the grain of chilled salmon saku, balanced lightly for zero tearing.',
   },
   {
     code: '02',
-    title: 'Temperature & shari',
-    body: 'Kobujime curing, seasoned sushi rice, and strict raw seafood cold-chain logging to international HACCP standards.',
+    title: 'One-pull cut (Hiki-kiri)',
+    body: 'Drawn smoothly from heel to tip in a single stroke so each hirazukuri slice separates glossy and intact.',
   },
   {
     code: '03',
-    title: 'Binchotan & glaze',
-    body: 'High-heat robata charcoal grilling, hay-smoking, scratch dashi, tare, and ponzu reductions executed during live service.',
+    title: 'Plated for service',
+    body: 'Fanned sashimi settled beside fresh shiso, grated wasabi, and ikura pearls — carried straight to the stoneware plate below.',
   },
 ] as const
 
@@ -59,7 +59,7 @@ function StaticShowcase() {
         <div className="md:col-span-5">
           <SectionHeader />
           <h2 id="craft-film-title" className="mt-6 font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.02em]">
-            Three disciplines, one station
+            The one-pull cut
           </h2>
           <ol className="mt-10 space-y-8">
             {CHAPTERS.map((chapter) => (
@@ -74,7 +74,7 @@ function StaticShowcase() {
         <figure className="md:col-span-7">
           <img
             src={POSTER}
-            alt="Blender render of a Damascus yanagiba, Bizen stoneware and hinoki chopsticks on charred cedar"
+            alt="Blender 5.3 render of a yanagiba slicing marbled salmon saku on a hinoki cutting board beside shiso, wasabi, and ikura pearls"
             loading="lazy"
             decoding="async"
             className="aspect-[4/5] w-full rounded-[8px] object-cover md:aspect-auto md:h-full"
@@ -258,7 +258,7 @@ function ScrubbedShowcase() {
               id="craft-film-title"
               className="mt-6 font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.02em]"
             >
-              Three disciplines, one station
+              The one-pull cut
             </h2>
           </div>
 
