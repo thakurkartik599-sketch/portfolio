@@ -8,23 +8,21 @@ const frameSrc = (index: number) => `/blender/frames/frame_${String(index + 1).p
 
 const CHAPTERS = [
   {
-    code: '01',
+    code: 'I',
     title: 'The poised blade',
     body: 'Single-bevel yanagiba aligned along the grain of chilled salmon saku, balanced lightly for zero tearing.',
   },
   {
-    code: '02',
+    code: 'II',
     title: 'One-pull cut (Hiki-kiri)',
     body: 'Drawn smoothly from heel to tip in a single stroke so each hirazukuri slice separates glossy and intact.',
   },
   {
-    code: '03',
+    code: 'III',
     title: 'Plated for service',
     body: 'Fanned sashimi settled beside fresh shiso, grated wasabi, and ikura pearls — carried straight to the stoneware plate below.',
   },
 ] as const
-
-const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Draws an image into the canvas with object-fit: cover semantics. */
 function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, width: number, height: number) {
@@ -47,7 +45,7 @@ function SectionHeader() {
       <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-[#c84b31]" />
       <span>01</span>
       <span aria-hidden="true" className="h-px w-8 bg-[rgba(239,233,222,0.18)]" />
-      <span>Craft film</span>
+      <span>Knife work</span>
     </div>
   )
 }
@@ -64,7 +62,7 @@ function StaticShowcase() {
           <ol className="mt-10 space-y-8">
             {CHAPTERS.map((chapter) => (
               <li key={chapter.code} className="border-t border-[rgba(239,233,222,0.09)] pt-6">
-                <p className="font-mono text-[12px] tabular-nums text-[#8f877b]">Chapter {chapter.code}</p>
+                <p className="font-mono text-[12px] text-[#8f877b]">{chapter.code}</p>
                 <h3 className="mt-2 font-serif text-[26px] font-normal leading-[1.15]">{chapter.title}</h3>
                 <p className="mt-3 max-w-md font-sans text-[15.5px] leading-[1.65] text-[#b0a89b]">{chapter.body}</p>
               </li>
@@ -74,12 +72,11 @@ function StaticShowcase() {
         <figure className="md:col-span-7">
           <img
             src={POSTER}
-            alt="Blender 5.3 render of a yanagiba slicing marbled salmon saku on a hinoki cutting board beside shiso, wasabi, and ikura pearls"
+            alt="Yanagiba slicing marbled salmon saku on a hinoki cutting board beside shiso, wasabi, and ikura pearls"
             loading="lazy"
             decoding="async"
             className="aspect-[4/5] w-full rounded-[8px] object-cover md:aspect-auto md:h-full"
           />
-          <figcaption className="mt-3 font-mono text-[11px] tabular-nums text-[#8f877b]">3D study · Blender 5.3 Cycles</figcaption>
         </figure>
       </div>
     </section>
@@ -89,7 +86,6 @@ function StaticShowcase() {
 function ScrubbedShowcase() {
   const containerRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [frame, setFrame] = useState(0)
   const [chapter, setChapter] = useState(0)
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
@@ -114,7 +110,6 @@ function ScrubbedShowcase() {
     let height = 0
     let current = 0
     let drawnKey = ''
-    let reportedFrame = -1
 
     const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null)
     const poster = new Image()
@@ -157,11 +152,6 @@ function ScrubbedShowcase() {
       const delta = target - current
       current = Math.abs(delta) < 0.01 ? target : current + delta * 0.14
       draw()
-      const rounded = Math.round(current)
-      if (rounded !== reportedFrame) {
-        reportedFrame = rounded
-        setFrame(rounded)
-      }
       raf = running ? requestAnimationFrame(tick) : 0
     }
 
@@ -269,10 +259,10 @@ function ScrubbedShowcase() {
                 aria-hidden={chapter !== index}
                 initial={false}
                 animate={{ opacity: chapter === index ? 1 : 0, y: chapter === index ? 0 : 10 }}
-                transition={{ duration: 0.7, ease: EASE }}
-                className="absolute inset-x-0 bottom-0"
+                transition={{ duration: 0.35, ease: EASE }}
+                className="pointer-events-none absolute inset-x-0 bottom-0"
               >
-                <p className="font-mono text-[12px] tabular-nums text-[#8f877b]">Chapter {item.code}</p>
+                <p className="font-mono text-[12px] text-[#8f877b]">{item.code}</p>
                 <h3 className="mt-2 font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] font-normal leading-[1.1]">{item.title}</h3>
                 <p className="mt-3 font-sans text-[15.5px] leading-[1.65] text-[#b0a89b]">{item.body}</p>
               </motion.div>
@@ -280,17 +270,14 @@ function ScrubbedShowcase() {
           </div>
 
           <div className="mt-10 flex items-center gap-5">
-            <span className="w-[4.5rem] shrink-0 font-mono text-[12px] tabular-nums text-[#b0a89b]" aria-live="off">
-              {pad(frame + 1)} / {FRAME_COUNT}
-            </span>
             <div className="relative h-px flex-1 bg-[rgba(239,233,222,0.12)]">
               <motion.div
                 className="absolute inset-0 origin-left bg-[#c84b31]"
                 style={{ scaleX: progressBar }}
               />
             </div>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#8f877b]">
-              3D study · Blender 5.3 Cycles
+            <span aria-hidden="true" className="shrink-0 font-jp text-[13px] text-[#8f877b]">
+              一引き
             </span>
           </div>
         </div>

@@ -43,13 +43,10 @@ export function ContactSection() {
             <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-[#c84b31]" />
             <span>05</span>
             <span aria-hidden="true" className="h-px w-8 bg-[rgba(239,233,222,0.18)]" />
-            <span>Served · The plate from the top, finished</span>
+            <span>Served</span>
           </p>
           <p className="mt-4 max-w-md font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.08] text-[#efe9de]">
             From empty stoneware to the pass
-          </p>
-          <p className="mt-2 max-w-sm text-[13px] font-mono text-[#8f877b]">
-            3D finale · Salmon sashimi study, Blender 5.3 Cycles
           </p>
         </div>
       </div>
