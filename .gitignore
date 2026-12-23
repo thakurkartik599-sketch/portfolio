@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated intermediate renders & QA sheets
+scripts/blender_out/
+scripts/qa/
+
