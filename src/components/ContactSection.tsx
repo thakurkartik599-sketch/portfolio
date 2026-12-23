@@ -93,7 +93,7 @@ export function ContactSection() {
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/\s/g, '')}`}
-                      className="text-[#efe9de] hover:text-[#c29b70]"
+                      className="flex min-h-[38px] items-center text-[#efe9de] hover:text-[#c29b70]"
                     >
                       {phone}
                     </a>

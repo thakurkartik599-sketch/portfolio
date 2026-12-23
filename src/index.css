@@ -72,3 +72,15 @@ button:focus-visible {
 #root {
   min-height: 100svh;
 }
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

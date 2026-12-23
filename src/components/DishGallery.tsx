@@ -403,7 +403,7 @@ export function DishGallery({ dishes }: DishGalleryProps) {
           <div
             role="tablist"
             aria-label="Filter dishes by station"
-            className="flex gap-6 overflow-x-auto text-[14px] whitespace-nowrap"
+            className="no-scrollbar flex gap-6 overflow-x-auto text-[14px] whitespace-nowrap"
           >
             {filters.map((item) => {
               const active = filter === item.value
@@ -447,7 +447,7 @@ export function DishGallery({ dishes }: DishGalleryProps) {
               type="button"
               onClick={() => setView('plates')}
               aria-pressed={view === 'plates'}
-              className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] px-3 py-2 ${
                 view === 'plates'
                   ? 'bg-[#24211d] text-[#efe9de]'
                   : 'text-[#8f877b] hover:text-[#b0a89b]'
@@ -460,7 +460,7 @@ export function DishGallery({ dishes }: DishGalleryProps) {
               type="button"
               onClick={() => setView('index')}
               aria-pressed={view === 'index'}
-              className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] px-3 py-2 ${
                 view === 'index'
                   ? 'bg-[#24211d] text-[#efe9de]'
                   : 'text-[#8f877b] hover:text-[#b0a89b]'
