@@ -1,0 +1,6 @@
+scripts
+archive
+node_modules
+.git
+README.md
+*.log
