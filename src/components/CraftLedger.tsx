@@ -11,13 +11,13 @@ export function CraftLedger({ skillGroups }: CraftLedgerProps) {
   const reduce = useReducedMotion()
 
   return (
-    <section id="craft" aria-labelledby="craft-title" className="relative bg-[#151412] py-24 text-[#efe9de] md:py-36">
-      <div className="mx-auto grid max-w-[1280px] gap-14 px-6 md:grid-cols-12 md:gap-10 md:px-10 lg:px-14">
+    <section id="craft" aria-labelledby="craft-title" className="relative bg-[#151412] py-16 text-[#efe9de] md:py-36">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 md:grid-cols-12 md:gap-10 md:px-10 lg:px-14">
         <div className="md:col-span-5 lg:col-span-4">
           <div className="relative md:sticky md:top-28">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -top-10 select-none font-jp text-[clamp(7rem,14vw,11rem)] leading-none text-[#efe9de]/[0.04]"
+              className="pointer-events-none absolute -left-1 -top-6 hidden select-none font-jp text-[clamp(7rem,14vw,11rem)] leading-none text-[#efe9de]/[0.04] md:-left-2 md:-top-10 md:block"
             >
               職人
             </span>
@@ -50,7 +50,7 @@ export function CraftLedger({ skillGroups }: CraftLedgerProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : index * 0.04 }}
-              className="group relative grid gap-4 border-t border-[rgba(239,233,222,0.09)] py-9 last:border-b sm:grid-cols-[4rem_1fr] sm:gap-6"
+              className="group relative grid gap-3 border-t border-[rgba(239,233,222,0.09)] py-7 last:border-b sm:grid-cols-[4rem_1fr] sm:gap-6 md:py-9"
             >
               <span
                 aria-hidden="true"

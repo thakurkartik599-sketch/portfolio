@@ -11,7 +11,9 @@ const easeOutExpo = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // Use native OS momentum scrolling on touch/mobile viewports — Lenis feels sluggish on phones.
+    const touchMedia = window.matchMedia('(pointer: coarse), (max-width: 767px)')
     let lenis: Lenis | null = null
     let frame = 0
 
@@ -23,7 +25,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     const start = () => {
       if (lenis) return
       lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.05,
         easing: easeOutExpo,
         smoothWheel: true,
         anchors: true,
@@ -39,15 +41,16 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     }
 
     const sync = () => {
-      if (media.matches) stop()
+      if (reducedMedia.matches || touchMedia.matches) stop()
       else start()
     }
 
     sync()
-    media.addEventListener('change', sync)
-
+    reducedMedia.addEventListener('change', sync)
+    touchMedia.addEventListener('change', sync)
     return () => {
-      media.removeEventListener('change', sync)
+      reducedMedia.removeEventListener('change', sync)
+      touchMedia.removeEventListener('change', sync)
       stop()
     }
   }, [])

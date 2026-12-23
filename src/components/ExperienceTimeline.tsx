@@ -37,8 +37,8 @@ function SubHeading({ id, children }: { id?: string; children: ReactNode }) {
 
 export function ExperienceTimeline({ experiences, training, education }: ExperienceTimelineProps) {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative bg-[#151412] py-24 text-[#efe9de] md:py-36">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-14">
+    <section id="experience" aria-labelledby="experience-title" className="relative bg-[#151412] py-16 text-[#efe9de] md:py-36">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-14">
         <Reveal className="max-w-2xl">
           <div className="flex items-center gap-3 font-mono text-[12px] tabular-nums text-[#8f877b]">
             <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-[#c84b31]" />
@@ -105,10 +105,25 @@ export function ExperienceTimeline({ experiences, training, education }: Experie
           ))}
         </ol>
 
-        <div id="standards" className="mt-24 grid scroll-mt-24 gap-16 md:mt-32 md:grid-cols-12 md:gap-10">
+        <div id="standards" className="mt-16 grid scroll-mt-24 gap-12 md:mt-32 md:grid-cols-12 md:gap-10">
           <Reveal className="md:col-span-7">
             <SubHeading id="training-title">Foundational kitchen training</SubHeading>
-            <div className="mt-8 overflow-x-auto">
+
+            {/* Clean stacked ledger on mobile (no awkward horizontal table scrolling) */}
+            <dl className={`mt-6 divide-y border-y ${HAIRLINE} divide-[rgba(239,233,222,0.08)] md:hidden`}>
+              {training.map((row) => (
+                <div key={`${row.property}-${row.role}-mob`} className="py-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="font-sans text-[15px] font-medium text-[#efe9de]">{row.property}</dt>
+                    <dd className="shrink-0 font-mono text-[11.5px] tabular-nums text-[#8f877b]">{row.duration}</dd>
+                  </div>
+                  <dd className="mt-1 font-sans text-[13.5px] text-[#b0a89b]">{row.role}</dd>
+                  <dd className="mt-1.5 font-sans text-[13.5px] leading-[1.55] text-[#8f877b]">{row.focus}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 hidden overflow-x-auto md:block">
               <table aria-labelledby="training-title" className="w-full min-w-[32rem] border-collapse text-left">
                 <thead>
                   <tr className={`border-b ${HAIRLINE}`}>

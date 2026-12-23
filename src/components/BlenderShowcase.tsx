@@ -11,16 +11,19 @@ const CHAPTERS = [
     code: 'I',
     title: 'The poised blade',
     body: 'Single-bevel yanagiba aligned along the grain of chilled salmon saku, balanced lightly for zero tearing.',
+    still: '/blender/frames/frame_0001.webp',
   },
   {
     code: 'II',
     title: 'One-pull cut (Hiki-kiri)',
     body: 'Drawn smoothly from heel to tip in a single stroke so each hirazukuri slice separates glossy and intact.',
+    still: '/blender/frames/frame_0020.webp',
   },
   {
     code: 'III',
     title: 'Plated for service',
     body: 'Fanned sashimi settled beside fresh shiso, grated wasabi, and ikura pearls — carried straight to the stoneware plate below.',
+    still: '/blender/frames/frame_0048.webp',
   },
 ] as const
 
@@ -32,8 +35,7 @@ function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, width: 
   const scale = Math.max(width / iw, height / ih)
   const dw = iw * scale
   const dh = ih * scale
-  // Bias slightly right so the subject sits clear of the text column on wide screens.
-  const dx = (width - dw) * (width >= 768 ? 0.62 : 0.5)
+  const dx = (width - dw) * 0.62
   const dy = (height - dh) / 2
   ctx.clearRect(0, 0, width, height)
   ctx.drawImage(img, dx, dy, dw, dh)
@@ -50,10 +52,88 @@ function SectionHeader() {
   )
 }
 
+/** Fast, native swipeable keyframe story designed specifically for phones (zero heavy canvas lag). */
+function MobileKnifeWork() {
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+
+  const handleScroll = () => {
+    const el = scrollerRef.current
+    if (!el) return
+    const cardW = el.firstElementChild?.clientWidth ?? el.clientWidth
+    const idx = Math.round(el.scrollLeft / Math.max(cardW + 16, 1))
+    setActive(Math.min(CHAPTERS.length - 1, Math.max(0, idx)))
+  }
+
+  return (
+    <section
+      id="craft-film"
+      aria-labelledby="craft-film-title-mobile"
+      className="relative bg-[#151412] py-16 text-[#efe9de]"
+    >
+      <div className="px-5">
+        <SectionHeader />
+        <div className="mt-4 flex items-end justify-between gap-4">
+          <h2
+            id="craft-film-title-mobile"
+            className="font-serif text-[clamp(2.25rem,8vw,2.75rem)] font-normal leading-[1.04] tracking-[-0.02em]"
+          >
+            The one-pull cut
+          </h2>
+          <span aria-hidden="true" className="shrink-0 font-jp text-[13px] text-[#8f877b]">
+            一引き
+          </span>
+        </div>
+      </div>
+
+      <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2"
+      >
+        {CHAPTERS.map((item) => (
+          <article key={item.code} className="w-[86vw] shrink-0 snap-center">
+            <div className="overflow-hidden rounded-[4px] border border-[rgba(239,233,222,0.08)] bg-[#191714]">
+              <img
+                src={item.still}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <div className="mt-4">
+              <p className="font-mono text-[11.5px] text-[#8f877b]">{item.code}</p>
+              <h3 className="mt-1 font-serif text-[25px] font-normal leading-[1.12] text-[#efe9de]">
+                {item.title}
+              </h3>
+              <p className="mt-2 font-sans text-[14.5px] leading-[1.6] text-[#b0a89b]">{item.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center justify-between px-5">
+        <div className="flex items-center gap-2" aria-hidden="true">
+          {CHAPTERS.map((item, i) => (
+            <span
+              key={item.code}
+              className={`h-1 rounded-full transition-[width,background-color] duration-300 ${
+                active === i ? 'w-6 bg-[#c84b31]' : 'w-1.5 bg-[rgba(239,233,222,0.2)]'
+              }`}
+            />
+          ))}
+        </div>
+        <span className="font-mono text-[11.5px] text-[#8f877b]">Swipe</span>
+      </div>
+    </section>
+  )
+}
+
 function StaticShowcase() {
   return (
-    <section id="craft-film" aria-labelledby="craft-film-title" className="relative bg-[#151412] py-24 text-[#efe9de] md:py-32">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-6 md:grid-cols-12 md:px-10 lg:px-14">
+    <section id="craft-film" aria-labelledby="craft-film-title" className="relative bg-[#151412] py-20 text-[#efe9de] md:py-32">
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 md:grid-cols-12 md:px-10 lg:px-14">
         <div className="md:col-span-5">
           <SectionHeader />
           <h2 id="craft-film-title" className="mt-6 font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.02em]">
@@ -75,7 +155,7 @@ function StaticShowcase() {
             alt="Yanagiba slicing marbled salmon saku on a hinoki cutting board beside shiso, wasabi, and ikura pearls"
             loading="lazy"
             decoding="async"
-            className="aspect-[4/5] w-full rounded-[8px] object-cover md:aspect-auto md:h-full"
+            className="aspect-[16/10] w-full rounded-[4px] object-cover md:aspect-auto md:h-full"
           />
         </figure>
       </div>
@@ -83,7 +163,7 @@ function StaticShowcase() {
   )
 }
 
-function ScrubbedShowcase() {
+function DesktopScrubbedShowcase() {
   const containerRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [chapter, setChapter] = useState(0)
@@ -129,7 +209,7 @@ function ScrubbedShowcase() {
       const index = Math.round(current)
       const img = nearestLoaded(index)
       if (!img) return
-      const key = `${img.src}|${width}x${height}`
+      const key = `${index}:${img.src}:${width}x${height}`
       if (!force && key === drawnKey) return
       drawnKey = key
       drawCover(ctx, img, width, height)
@@ -137,9 +217,10 @@ function ScrubbedShowcase() {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = rect.width
       height = rect.height
+      // Cap DPR at 1.5 for crisp visuals with fast frame swaps
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -171,7 +252,6 @@ function ScrubbedShowcase() {
     }
     poster.src = POSTER
 
-    // Progressive preload: first frame, then a coarse pass, then the in-betweens.
     const order: number[] = []
     for (let step of [FRAME_COUNT, 8, 4, 2, 1]) {
       step = Math.min(step, FRAME_COUNT)
@@ -224,24 +304,24 @@ function ScrubbedShowcase() {
       ref={containerRef}
       id="craft-film"
       aria-labelledby="craft-film-title"
-      className="relative h-[180vh] bg-[#151412] text-[#efe9de] md:h-[240vh]"
+      className="relative h-[230vh] bg-[#151412] text-[#efe9de]"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center md:bg-[62%_50%]"
+          className="absolute inset-0 bg-cover bg-[62%_50%]"
           style={{ backgroundImage: `url(${POSTER})` }}
         />
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#151412] via-[#151412]/75 to-transparent md:via-[#151412]/55"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#151412] via-[#151412]/58 to-transparent"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#151412] to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#151412] via-[#151412]/80 to-transparent" />
 
-        <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-between px-6 pb-10 pt-24 md:px-10 md:pb-14 md:pt-28 lg:px-14">
+        <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-between px-10 pb-14 pt-28 lg:px-14">
           <div className="max-w-xl">
             <SectionHeader />
             <h2
@@ -252,7 +332,7 @@ function ScrubbedShowcase() {
             </h2>
           </div>
 
-          <div className="relative min-h-[11rem] max-w-md md:min-h-[12rem]">
+          <div className="relative min-h-[12rem] max-w-md">
             {CHAPTERS.map((item, index) => (
               <motion.div
                 key={item.code}
@@ -288,5 +368,18 @@ function ScrubbedShowcase() {
 
 export function BlenderShowcase() {
   const reduce = useReducedMotion()
-  return reduce ? <StaticShowcase /> : <ScrubbedShowcase />
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = () => setIsDesktop(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  if (reduce) return <StaticShowcase />
+  return isDesktop ? <DesktopScrubbedShowcase /> : <MobileKnifeWork />
 }
